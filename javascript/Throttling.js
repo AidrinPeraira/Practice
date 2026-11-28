@@ -18,6 +18,7 @@ function throttledFunction(limitPerDelay, delay, cb) {
         console.log("Please wait");
       }
     },
+
     //stop the internal reset interval so the process can exit
     stop() {
       clearInterval(resetInterval);
@@ -38,3 +39,19 @@ setTimeout(() => {
   clearInterval(interval);
   doSomething.stop();
 }, 10000);
+
+// In the above example we restricted the number in a specific window.
+// We can also throttle an action down to 1 per interval
+
+function throttle(cb, interval) {
+  let lastExecution = Date.now();
+
+  return function () {
+    const now = Date.now();
+
+    if (now - lastExecution > interval) {
+      lastExecution = now;
+      cb();
+    }
+  };
+}
